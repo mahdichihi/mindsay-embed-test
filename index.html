@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Page de test – centre d'aide intégré</title>
+    <style>
+      :root {
+        --ink: #1f2937;
+        --muted: #6b7280;
+        --line: #e5e7eb;
+        --bg: #ffffff;
+        --band: #f3f4f6;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 24px;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+      }
+      header strong {
+        font-size: 18px;
+      }
+      header nav a {
+        margin-left: 20px;
+        color: var(--muted);
+        text-decoration: none;
+      }
+      .setup {
+        max-width: 1184px;
+        margin: 16px auto 0;
+        padding: 12px 16px;
+        border: 1px dashed var(--line);
+        border-radius: 8px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .setup code {
+        color: var(--ink);
+      }
+      main {
+        max-width: 1184px;
+        margin: 0 auto;
+        padding: 24px 16px 80px;
+      }
+      footer {
+        padding: 48px 24px;
+        background: var(--band);
+        color: var(--muted);
+        text-align: center;
+        font-size: 14px;
+      }
+      .spacer {
+        height: 600px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>Site de test</strong>
+      <nav><a href="#">Accueil</a><a href="#">Produits</a><a href="#">Aide</a></nav>
+    </header>
+
+    <p class="setup" id="setup"></p>
+
+    <main>
+      <div id="aide-slot"></div>
+    </main>
+
+    <div class="spacer" aria-hidden="true"></div>
+    <footer>Page de test neutre pour le centre d'aide intégré Mindsay. Aucune donnée réelle.</footer>
+
+    <script>
+      // Which centre, from which app: ?centre=<id>&app=<origin>. Default app: preprod.
+      var params = new URLSearchParams(location.search);
+      var centre = params.get("centre");
+      if (centre && !/^[0-9a-f-]{36}$/i.test(centre)) centre = null;
+      // Only Mindsay's own apps: a link can never make this public page load someone else's script.
+      var APPS = {
+        preprod: "http://app.in.mindsay.io",
+        "preprod-https": "https://app.in.mindsay.io",
+        prod: "https://app.mindsay.io",
+      };
+      var app = APPS[params.get("app") || "preprod"] || APPS.preprod;
+      var setup = document.getElementById("setup");
+      if (!centre) {
+        setup.innerHTML =
+          "Ajoutez <code>?centre=&lt;id du centre&gt;</code> à l'adresse (et <code>&amp;app=preprod-https</code> ou <code>&amp;app=prod</code> pour un autre environnement que la préprod en http).";
+      } else {
+        setup.innerHTML =
+          "Centre <code>" + centre.replace(/[<>&"]/g, "") + "</code> · app <code>" + app.replace(/[<>&"]/g, "") + "</code>";
+        var slot = document.createElement("div");
+        slot.setAttribute("data-mindsay-aide", centre);
+        document.getElementById("aide-slot").appendChild(slot);
+        var s = document.createElement("script");
+        s.async = true;
+        s.src = app + "/aide/v1/aide.js";
+        document.body.appendChild(s);
+      }
+    </script>
+  </body>
+</html>
