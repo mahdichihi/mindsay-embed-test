@@ -1,0 +1,349 @@
+
+/* ——— Pages internes (section, dossier, article, recherche) — alignées sur billetterie.psg.fr/fr/aide (23/11) ——— */
+
+/* Haut des pages internes : bandeau puis barre des thèmes, sur toute la largeur */
+.mindsay-centre .mindsay-pages-internes-haut {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  gap: 0;
+}
+.mindsay-centre .mindsay-pages-internes-haut .mindsay-bloc--recherche {
+  min-height: 446px;
+  margin: 0 calc(50% - 50cqw);
+  padding: 32px max(16px, calc((100cqw - 1184px) / 2));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-radius: 0;
+  background-color: var(--psg-navy);
+  background-size: cover;
+  background-position: center;
+}
+.mindsay-centre .mindsay-pages-internes-haut .mindsay-bloc--recherche .mindsay-bloc-titre {
+  margin: 0 0 48px;
+  font-family: var(--psg-alt);
+  font-size: 80px;
+  font-weight: 400;
+  line-height: 80px;
+  text-transform: uppercase;
+  color: #fff;
+}
+.mindsay-centre .mindsay-pages-internes-haut .mindsay-recherche {
+  width: 700px;
+  max-width: 100%;
+}
+
+/* Barre des thèmes : centrée, capitales grises, filet gris dessous */
+.mindsay-centre .mindsay-bloc--liens:has(.mindsay-onglets),
+.mindsay-centre .mindsay-pages-internes-haut .mindsay-bloc--liens {
+  margin-left: calc(50% - 50cqw);
+  margin-right: calc(50% - 50cqw);
+  border-bottom: 1px solid var(--psg-line);
+}
+.mindsay-centre .mindsay-onglets {
+  justify-content: center;
+  gap: 0;
+  border: 0;
+}
+.mindsay-centre .mindsay-onglet {
+  padding: 14px 9px;
+  border: 0;
+  font-family: var(--psg-alt);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #a0a0a0;
+}
+.mindsay-centre .mindsay-onglet[aria-current="true"],
+.mindsay-centre .mindsay-onglet:hover {
+  color: var(--psg-navy);
+  box-shadow: none;
+}
+
+/* Fil d'Ariane : petit, comme « FAQ › … » */
+.mindsay-centre .mindsay-fil {
+  font-family: var(--psg-main);
+  font-size: 12px;
+  color: var(--psg-navy);
+}
+
+/* Titres de page et d'article : Alternate Gothic 30 px */
+.mindsay-centre .mindsay-page-titre {
+  font-family: var(--psg-alt);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 36px;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  color: var(--psg-navy);
+}
+.mindsay-centre .mindsay-article-titre {
+  margin: 24px 0 16px;
+  font-family: var(--psg-alt);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 36px;
+  letter-spacing: 0;
+  color: var(--psg-navy);
+}
+.mindsay-centre .mindsay-retour {
+  font-family: var(--psg-alt);
+  font-size: 15px;
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--psg-navy);
+}
+.mindsay-centre .mindsay-article-date,
+.mindsay-centre .mindsay-dossier-nombre {
+  display: none;
+}
+.mindsay-centre .mindsay-article-texte {
+  font-family: var(--psg-main);
+  font-size: 16px;
+  line-height: 22.4px;
+  color: var(--psg-navy);
+}
+
+/* Liste des questions d'un dossier : lignes à filet, chevron à droite, sans icône ni date */
+.mindsay-centre .mindsay-page .mindsay-liste-articles > div {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.mindsay-centre .mindsay-page .mindsay-liste-articles .mindsay-lien-article {
+  min-height: 56px;
+  padding: 16px 40px 16px 0;
+  border: 0;
+  border-bottom: 1px solid var(--psg-line);
+  border-radius: 0;
+  background: transparent !important;
+}
+.mindsay-centre .mindsay-page .mindsay-liste-articles .mindsay-lien-article > div:first-child {
+  display: none;
+}
+.mindsay-centre .mindsay-page .mindsay-liste-articles .mindsay-lien-article > div > div:first-child {
+  font-family: var(--psg-main);
+  font-size: 15px;
+  font-weight: 400;
+  white-space: normal;
+  color: var(--psg-navy) !important;
+}
+.mindsay-centre .mindsay-page .mindsay-liste-articles .mindsay-lien-article > div > div + div {
+  display: none;
+}
+
+/* Menu de gauche : rangées grises de 52 px, filets, la page en gras */
+/* l'icône devant le titre d'une page de dossier ou de section */
+.mindsay-centre .mindsay-page div:has(+ div > .mindsay-page-titre) {
+  display: none;
+}
+.mindsay-centre .mindsay-menu-groupe {
+  background: var(--psg-grey);
+}
+.mindsay-centre .mindsay-menu-groupe a,
+.mindsay-centre .mindsay-menu-groupe button {
+  min-height: 52px;
+  padding-top: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--psg-line) !important;
+  border-radius: 0;
+  font-family: var(--psg-main);
+  font-size: 15px;
+  color: var(--psg-navy) !important;
+}
+.mindsay-centre .mindsay-menu-titre {
+  font-family: var(--psg-main);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* Avis : encadré gris, titre centré, boutons rouges carrés OUI / NON */
+.mindsay-centre .mindsay-bloc--avis {
+  margin-top: 32px;
+  padding: 32px 48px;
+  background: var(--psg-grey);
+  border-radius: 0;
+}
+.mindsay-centre .mindsay-avis {
+  flex-flow: row wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 16px 16px;
+  text-align: center;
+}
+.mindsay-centre .mindsay-avis-question {
+  flex-basis: 100%;
+  font-family: var(--psg-alt);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 36px;
+  text-transform: uppercase;
+  color: var(--psg-navy);
+}
+.mindsay-centre .mindsay-bloc--avis .mindsay-avis .mindsay-avis-oui,
+.mindsay-centre .mindsay-bloc--avis .mindsay-avis .mindsay-avis-non {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 82px;
+  height: 44px;
+  padding: 5px 10px;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #ff1541 !important;
+  font-family: var(--psg-alt);
+  font-size: 16px;
+  text-transform: uppercase;
+  color: #fff !important;
+}
+.mindsay-centre .mindsay-avis-oui svg,
+.mindsay-centre .mindsay-avis-non svg {
+  display: none;
+}
+
+/* « Choisissez une thématique » et ses rubriques : tuiles grises, capitales, sans nombre */
+.mindsay-centre .mindsay-carte-section {
+  min-height: 100px;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none !important;
+  background: var(--psg-grey);
+  transition: background-color 0.2s;
+}
+.mindsay-centre .mindsay-carte-section-nom {
+  font-family: var(--psg-main);
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #a0a0a0;
+}
+.mindsay-centre .mindsay-carte-section-nombre,
+.mindsay-centre .mindsay-carte-section-deplier,
+.mindsay-centre .mindsay-carte-section-chevron {
+  display: none;
+}
+.mindsay-centre ._sec-radio:checked + .mindsay-carte-section,
+.mindsay-centre .mindsay-carte-section:hover {
+  background: var(--psg-navy-dark);
+}
+.mindsay-centre ._sec-radio:checked + .mindsay-carte-section .mindsay-carte-section-nom,
+.mindsay-centre .mindsay-carte-section:hover .mindsay-carte-section-nom {
+  color: #fff;
+}
+.mindsay-centre .mindsay-bloc--sections .mindsay-bloc-titre,
+.mindsay-centre .mindsay-panneau-section-titre {
+  font-family: var(--psg-alt);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 36px;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--psg-navy);
+}
+/* PSG titre ses rubriques « Sélectionnez une catégorie », pas du nom de la section */
+.mindsay-centre .mindsay-panneau-section-titre {
+  margin: 32px 0 16px;
+  font-size: 0;
+}
+.mindsay-centre .mindsay-panneau-section-titre::before {
+  content: "Sélectionnez une catégorie";
+  font-size: 30px;
+}
+.mindsay-centre .mindsay-sous-section {
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none !important;
+  background: var(--psg-grey);
+  font-family: var(--psg-main);
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #a0a0a0;
+}
+.mindsay-centre a.mindsay-sous-section:hover {
+  background: var(--psg-navy-dark);
+  color: #fff;
+}
+
+/* Contenu des pages internes sur 1184 px centrés, comme le site (la boîte est en « Pleine ») */
+.mindsay-centre .mindsay-page main > div:first-child > div,
+.mindsay-centre .mindsay-page main > div:nth-child(2) {
+  max-width: 1184px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 0;
+  padding-right: 0;
+}
+/* Sous le titre d'un dossier : ni description, ni nombre, ni filet (PSG n'en montre pas) */
+.mindsay-centre .mindsay-page-description,
+.mindsay-centre .mindsay-page-description + p {
+  display: none;
+}
+.mindsay-centre .mindsay-page div:has(> div > .mindsay-page-titre) {
+  margin-bottom: 8px;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+/* Chevron des lignes dans un rond gris, comme sur l'accueil */
+.mindsay-centre .mindsay-page .mindsay-liste-articles .mindsay-lien-article > svg:last-child {
+  box-sizing: content-box;
+  width: 12px;
+  height: 12px;
+  padding: 6px;
+  border-radius: 24px;
+  background: #e9e9e9;
+  color: var(--psg-navy) !important;
+  stroke: currentColor;
+  opacity: 1;
+}
+
+/* Menu en accordéon (pages d'article) : rangées grises de 52 px à filet, comme PSG */
+.mindsay-centre .mindsay-menu-sections {
+  gap: 0;
+}
+.mindsay-centre .mindsay-menu-section {
+  border-bottom: 1px solid var(--psg-line);
+  background: var(--psg-grey);
+}
+.mindsay-centre .mindsay-menu-section-titre {
+  min-height: 52px;
+  padding: 16px 24px;
+  border-radius: 0;
+  font-family: var(--psg-main);
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--psg-navy);
+}
+.mindsay-centre .mindsay-menu-section-titre > span:not(.mindsay-menu-section-deplier) {
+  text-transform: none;
+}
+.mindsay-centre .mindsay-menu-section[open] > .mindsay-menu-section-titre {
+  font-weight: 700;
+}
+.mindsay-centre .mindsay-menu-section-titre > svg:first-child {
+  display: none;
+}
+.mindsay-centre .mindsay-menu-section > div {
+  padding: 0;
+  background: var(--psg-grey);
+}
+.mindsay-centre .mindsay-menu-section > div nav {
+  max-height: none;
+}
+.mindsay-centre .mindsay-menu-section > div nav a {
+  border-top: 1px solid var(--psg-line);
+  border-radius: 0;
+  font-size: 15px;
+  color: var(--psg-navy) !important;
+}

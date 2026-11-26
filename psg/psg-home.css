@@ -1,0 +1,212 @@
+/* PSG — accueil du centre intégré, aligné sur billetterie.psg.fr/fr/aide (mesures du 23/11).
+   Polices : celles du site PSG lui-même (unica, alternateGothic), chargées par sa page. */
+
+/* Base : police et couleur du site, contenu sur 1184 px centré */
+.mindsay-centre {
+  --psg-navy: #1a2434;
+  --psg-navy-dark: #151e2d;
+  --psg-grey: #f4f4f4;
+  --psg-line: #e9e9e9;
+  --psg-alt: alternateGothic, "ArialForAltGothic", Arial, sans-serif;
+  --psg-main: unica, "ArialForUnica", Arial, sans-serif;
+  --mindsay-recherche-largeur: 700px;
+  font-family: var(--psg-main);
+  color: var(--psg-navy);
+  background: #fff;
+}
+.mindsay-centre .mindsay-blocs {
+  max-width: 1184px;
+  margin: 64px auto 0;
+  padding: 0;
+  column-gap: 72px;
+  row-gap: 47px;
+}
+
+/* Bandeau : image pleine largeur, contenu sur 1184 px, 446 px de haut */
+.mindsay-centre[data-mode] .mindsay-bandeau {
+  min-height: 446px;
+  padding: 32px max(16px, calc((100% - 1184px) / 2));
+  border-radius: 0;
+  justify-content: center;
+  gap: 0;
+}
+.mindsay-centre .mindsay-bandeau-titre {
+  margin: 0 0 48px;
+  font-family: var(--psg-alt);
+  font-size: 80px;
+  font-weight: 400;
+  line-height: 80px;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+.mindsay-centre[data-mode] .mindsay-bandeau .mindsay-recherche {
+  width: 700px;
+  max-width: 100%;
+  margin: 0;
+}
+.mindsay-centre .mindsay-recherche-champ {
+  width: 100%;
+  height: 52px;
+  padding: 0 54px 0 20px;
+  border: 0;
+  border-radius: 0;
+  font-family: var(--psg-main);
+  font-size: 15px;
+  color: var(--psg-navy);
+}
+.mindsay-centre .mindsay-recherche-loupe {
+  left: auto;
+  right: 18px;
+}
+.mindsay-centre .mindsay-recherche-exemples {
+  margin: 16px 0 0 -6px;
+  gap: 0;
+}
+.mindsay-centre .mindsay-recherche-exemples-libelle {
+  margin: 0 0 12px 6px;
+  font-size: 12px;
+  font-weight: 400;
+  color: #fff;
+}
+.mindsay-centre .mindsay-recherche-exemple {
+  margin: 0 6px 12px;
+  padding: 4px 8px 3px;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--psg-main);
+  font-size: 12px;
+  color: #fff;
+}
+
+/* Les deux cartes : « Informations du moment » (bleu nuit) et « Prochain match » (blanche) */
+.mindsay-centre .mindsay-bloc--articles[data-width="half"] {
+  padding: 32px 32px 16px;
+  border-radius: 0;
+}
+.mindsay-centre .mindsay-bloc--articles[data-width="half"][data-background="color"] {
+  background-color: var(--psg-navy-dark);
+}
+.mindsay-centre .mindsay-bloc--articles[data-width="half"]:not([data-background]) {
+  background: #fff;
+  box-shadow: 0 1px 10px rgb(0 0 0 / 0.25);
+}
+.mindsay-centre .mindsay-bloc--articles[data-width="half"] .mindsay-bloc-titre {
+  margin: 0 0 8px;
+  font-family: var(--psg-alt);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 36px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* Lignes de questions (cartes et FAQ) : 15 px, flèche dans un rond de 24 px */
+.mindsay-centre ._list > .mindsay-lien-article {
+  min-height: 56px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--psg-line);
+  font-family: var(--psg-main);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 20.1px;
+  color: inherit;
+}
+.mindsay-centre ._list > .mindsay-lien-article:last-child {
+  border-bottom: 0;
+}
+.mindsay-centre[data-card] .mindsay-liste-articles._list {
+  border-top: 0;
+}
+.mindsay-centre ._list > .mindsay-lien-article:first-child {
+  border-top: 0;
+}
+.mindsay-centre .mindsay-bloc--articles[data-width="half"]:not([data-background]) ._list > .mindsay-lien-article {
+  border-bottom-color: var(--psg-navy);
+}
+.mindsay-centre ._list > a.mindsay-lien-article[href]:hover {
+  color: inherit;
+  text-decoration: underline;
+}
+.mindsay-centre .mindsay-lien-article-fleche {
+  justify-content: center;
+  align-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 24px;
+  background: #d9d9d9;
+  color: #fff;
+}
+/* PSG dessine un chevron « › », pas une flèche : l'icône est remplacée par un chevron en CSS */
+.mindsay-centre .mindsay-lien-article-fleche svg {
+  display: none;
+}
+.mindsay-centre .mindsay-lien-article-fleche::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-left: -2px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+}
+.mindsay-centre [data-background="color"] .mindsay-lien-article-fleche {
+  background: rgb(255 255 255 / 0.1);
+  color: #fff;
+}
+
+/* Tuiles « Thématiques » : 3 colonnes, gris, icône centrée, titre en capitales */
+.mindsay-centre .mindsay-liens {
+  gap: 16px 21px;
+}
+.mindsay-centre[data-card] .mindsay-lien {
+  min-height: 140px;
+  padding: 12px;
+  justify-content: center;
+  align-items: center;
+  border: 0;
+  border-radius: 4px;
+  background: var(--psg-grey);
+  box-shadow: none;
+  transition: background-color 0.2s;
+}
+.mindsay-centre .mindsay-lien-image {
+  margin: 0 0 12px;
+}
+.mindsay-centre .mindsay-lien-titre {
+  padding: 0;
+  font-family: var(--psg-main);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 21.96px;
+  text-transform: uppercase;
+  color: #a0a0a0;
+}
+.mindsay-centre[data-card] a.mindsay-lien:hover {
+  background: var(--psg-navy);
+}
+.mindsay-centre a.mindsay-lien:hover .mindsay-lien-titre {
+  color: #fff;
+}
+
+/* FAQ : bande grise pleine largeur, titre centré, flèches dans un rond blanc */
+.mindsay-centre .mindsay-bloc--articles[data-width="full"] {
+  margin: 17px calc(50% - 50cqw) 0;
+  padding: 0 calc(50cqw - 50%) 16px;
+  background: var(--psg-grey);
+  border-radius: 0;
+}
+.mindsay-centre .mindsay-bloc--articles[data-width="full"] .mindsay-bloc-titre {
+  margin: 0;
+  padding: 64px 0 32px;
+  font-family: var(--psg-alt);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 36px;
+  text-align: center;
+  text-transform: uppercase;
+}
+.mindsay-centre .mindsay-bloc--articles[data-width="full"] .mindsay-lien-article-fleche {
+  background: #fff;
+  color: var(--psg-navy);
+}
