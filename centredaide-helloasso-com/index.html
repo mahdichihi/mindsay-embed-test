@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>[Démo Mindsay] Centre d'aide – espace association</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; font-family: "Open Sans", sans-serif; color: #2E2F5E; background: #fff; }
+  a { color: inherit; text-decoration: none; }
+  .demo-flag { background: #FFD43B; color: #131445; font-size: 13px; font-weight: 600; text-align: center; padding: 6px 12px; }
+  .site-head { background: #2E2F5E; color: #fff; }
+  .site-head .in { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; gap: 28px; padding: 14px 24px; }
+  .brand { font-weight: 700; font-size: 24px; letter-spacing: -0.5px; }
+  .nav { display: flex; gap: 22px; font-size: 14px; font-weight: 600; flex: 1; }
+  .actions { display: flex; gap: 10px; }
+  .btn { font-size: 14px; font-weight: 600; padding: 9px 16px; border-radius: 3px; border: 1px solid #fff; }
+  .btn.solid { background: #fff; color: #131445; }
+  .audience { background: #F6F5FE; }
+  .audience .in { max-width: 1200px; margin: 0 auto; display: flex; justify-content: center; gap: 4px; padding-top: 10px; }
+  .audience span { padding: 12px 22px; font-weight: 600; font-size: 16px; border-radius: 3px 3px 0 0; }
+  .audience .on { background: #fff; color: #4C40CF; }
+  .audience .off { background: #E6E4FB; color: #2E2F5E; }
+  main { min-height: 60vh; }
+  .site-foot { background: #131445; color: #fff; font-size: 13px; }
+  .site-foot .in { max-width: 1200px; margin: 0 auto; padding: 28px 24px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  @media (max-width: 760px) { .nav, .actions { display: none; } }
+</style>
+</head>
+<body>
+  <div class="demo-flag">Démo Mindsay — page de démonstration, non affiliée à HelloAsso. Contenu repris de centredaide.helloasso.com pour une démo interne.</div>
+  <header class="site-head"><div class="in">
+    <span class="brand">HelloAsso</span>
+    <nav class="nav"><span>Nos solutions</span><span>Ressources</span><span>Pourquoi c'est gratuit</span></nav>
+    <div class="actions"><span class="btn">Mon compte</span><span class="btn solid">Inscrire mon association</span></div>
+  </div></header>
+  <div class="audience"><div class="in"><span class="on">Je gère une association</span><span class="off">J'ai fait un paiement</span></div></div>
+  <main>
+<div data-mindsay-aide="27c57577-728b-41bb-bca1-be7e2865afc7"></div>
+<script async src="https://app.mindsay.io/aide/v1/aide.js"></script>
+  </main>
+  <footer class="site-foot"><div class="in"><span>Démo Mindsay · Centre d'aide propulsé par Mindsay</span><span>Page non indexée</span></div></footer>
+</body>
+</html>
