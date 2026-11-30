@@ -12,12 +12,13 @@
   body { margin: 0; font-family: "Open Sans", sans-serif; color: #2E2F5E; background: #fff; }
   a { color: inherit; text-decoration: none; }
   .demo-flag { background: #FFD43B; color: #131445; font-size: 13px; font-weight: 600; text-align: center; padding: 6px 12px; }
-  .site-head { background: #2E2F5E; color: #fff; }
-  .site-head .in { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; gap: 28px; padding: 14px 24px; }
-  .brand { font-weight: 700; font-size: 24px; letter-spacing: -0.5px; }
-  .nav { display: flex; gap: 22px; font-size: 14px; font-weight: 600; flex: 1; }
-  .actions { display: flex; gap: 10px; }
-  .btn { font-size: 14px; font-weight: 600; padding: 9px 16px; border-radius: 3px; border: 1px solid #fff; }
+  .site-head { position: sticky; top: 0; z-index: 10; height: 69px; background: #2E2F5E; color: #fff; }
+  .site-head .in { height: 69px; display: flex; align-items: center; padding: 0 14px; }
+  .brand { font-weight: 800; font-size: 38px; letter-spacing: -1.5px; line-height: 1; transform: scaleX(0.86); transform-origin: left center; width: 168px; }
+  .nav { display: flex; gap: 32px; margin-left: 24px; font-size: 14px; font-weight: 600; flex: 1; }
+  .nav .dd::after { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 0 3px 9px; border-right: 1.5px solid #fff; border-bottom: 1.5px solid #fff; transform: rotate(45deg); }
+  .actions { display: flex; gap: 15px; }
+  .btn { display: inline-flex; align-items: center; height: 44px; padding: 0 29px; border-radius: 3px; border: 1px solid #fff; font-size: 14px; font-weight: 600; }
   .btn.solid { background: #fff; color: #131445; }
   main { min-height: 60vh; }
   .site-foot { background: #131445; color: #fff; font-size: 13px; }
@@ -29,7 +30,7 @@
   <div class="demo-flag">Démo Mindsay — page de démonstration, non affiliée à HelloAsso. Contenu repris de centredaide.helloasso.com pour une démo interne.</div>
   <header class="site-head"><div class="in">
     <span class="brand">HelloAsso</span>
-    <nav class="nav"><span>Nos solutions</span><span>Ressources</span><span>Pourquoi c'est gratuit</span></nav>
+    <nav class="nav"><span class="dd">Nos solutions</span><span class="dd">Ressources</span><span>Pourquoi c'est gratuit</span></nav>
     <div class="actions"><span class="btn">Mon compte</span><span class="btn solid">Inscrire mon association</span></div>
   </div></header>
   <main>
